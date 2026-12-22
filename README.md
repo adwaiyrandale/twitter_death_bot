@@ -1,63 +1,21 @@
-# twitter_death_bot
+# Daily Dose of Death
 
-Simple overview of use/purpose.
+A Node.js bot that attempts to post a mortality-themed quote at startup and every 24 hours while the process is running. It draws quotes from `lib/data/death.js` and chooses the weekday hashtag at startup.
 
-## Description
+## Legacy API status
 
-This is a twitter bot which does scheduled tweets every 24 hours reminding you about your death.
+The bot uses `twit` and the legacy Twitter API v1.1 `statuses/update` endpoint. Current posting access and a live bot instance have not been verified. This code does not use the X API v2 posting endpoint.
 
-## Getting Started
+## Run the legacy code
 
-### Dependencies
+With Node.js and npm installed, run `npm install` from the repository root. Create `api/config.js` exporting an object with the keys `consumer_key`, `consumer_secret`, `access_token`, and `access_token_secret`. The credentials must allow posting as the intended account. Keep this file private; `api/` is ignored by Git.
 
-* Twit npm package 
-
-### Installing
-
-* Download and create a api file and make a config.js file add api tokens to it
-* module.exports = {
-*   consumer_key: ' ',
-*   consumer_secret: ' ',
-*   access_token: ' ',
-*   access_token_secret: ' '
-*}
-
-### Executing program
-
-* npm install
-* npm start
-```
-code blocks for commands
+```sh
+node server.js
 ```
 
-## Help
-
-Any advise for common problems or issues.
-```
-command to run if program contains helper info
-```
-
-## Authors
-
-Contributors names and contact info
-
-ex. Adwaiy Randale
-ex. [@adwaiyr](https://twitter.com/adwaiyr)
-
-##Check out the BOT live hopefully its live
-ex. [@testtweetbot8](https://twitter.com/testtweetbot8)
-
-## Version History
-
-* 0.2
-    * Various bug fixes and optimizations
-    * See [commit change]() or See [release history]()
-* 0.1
-    * Initial Release
+Starting the process attempts a real post immediately; there is no dry-run option. The random quote selection can sometimes choose an out-of-range index and stop the process.
 
 ## License
 
-This project is licensed under the [NAME HERE] License - see the LICENSE.md file for details
-
-
-
+[MIT](LICENSE)
